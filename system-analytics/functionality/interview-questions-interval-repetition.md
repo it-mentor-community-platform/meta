@@ -136,6 +136,9 @@ SELECT  q.id,
         q.category_id,
         q.title,
         q.answer,
+        COALESCE(uqs.ease_factor, 2.5)        	AS ease_factor,
+    	COALESCE(uqs.successful_repetitions, 0)   AS successful_repetitions,
+    	COALESCE(uqs.interval, 0)             	AS interval,
         COUNT(*) OVER () - 1 AS questions_left
 FROM question q
 LEFT JOIN user_question_schedule uqs
@@ -185,22 +188,27 @@ sequenceDiagram
 
 ```sql
 SELECT  q.id,
-        q.category_id,
-        q.title,
-        q.answer,
-        COUNT(*) OVER () - 1 AS questions_left
-FROM question q
-JOIN user_category_selection ucs
-    ON ucs.category_id = q.category_id
-   AND ucs.user_id = :userId
-LEFT JOIN user_question_schedule uqs
-    ON uqs.question_id = q.id
-   AND uqs.user_id = :userId
+    	q.category_id,
+    	q.title,
+    	q.answer,
+    	COALESCE(uqs.ease_factor, 2.5)        	AS ease_factor,
+    	COALESCE(uqs.successful_repetitions, 0)   AS successful_repetitions,
+    	COALESCE(uqs.interval, 0)             	AS interval,
+    	COUNT(*) OVER () - 1                  	AS questions_left
+FROM questions q
+JOIN user_category_selections ucs
+	ON ucs.category_id = q.category_id
+    	AND ucs.user_id = :userId
+LEFT JOIN user_question_schedules uqs
+	ON uqs.question_id = q.id
+    	AND uqs.user_id = :userId
 WHERE (uqs.question_id IS NULL
-        OR uqs.next_review_at <= EXTRACT(EPOCH FROM now()))
-        AND q.enabled
+    	OR uqs.next_review_at <= EXTRACT(EPOCH FROM now()))
+	AND q.enabled
 ORDER BY uqs.next_review_at NULLS FIRST
 LIMIT 1;
+
+
 ```
 
 ## Оценка ответа
