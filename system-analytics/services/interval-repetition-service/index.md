@@ -168,6 +168,7 @@ erDiagram
         "selected": true,
         "new_questions": 12,
         "questions_ready_to_repeat": 40,
+        "learned_questions": 20,
         "all_questions": 200
       },
       {
@@ -176,6 +177,7 @@ erDiagram
         "selected": false,
         "new_questions": 0,
         "questions_ready_to_repeat": 10,
+        "learned_questions": 20,
         "all_questions": 130
       }
     ]
@@ -190,6 +192,7 @@ erDiagram
         "selected": false,
         "new_questions": 20,
         "questions_ready_to_repeat": 5,
+        "learned_questions": 20,
         "all_questions": 100
       }
     ]
@@ -279,6 +282,7 @@ erDiagram
     "specialization": "Java Backend",
     "new_questions": 12,
     "questions_ready_to_repeat": 40,
+    "learned_questions": 20,
     "all_questions": 200
   },
   {
@@ -287,6 +291,7 @@ erDiagram
     "specialization": "Java Backend",
     "new_questions": 0,
     "questions_ready_to_repeat": 10,
+    "learned_questions": 20,
     "all_questions": 130
   },
   {
@@ -295,6 +300,7 @@ erDiagram
     "specialization": "Java Backend",
     "new_questions": 5,
     "questions_ready_to_repeat": 15,
+    "learned_questions": 20,
     "all_questions": 80
   }
 ]
@@ -342,6 +348,7 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
+  "intervals": [0:1,2:5,3:10,5:15],
   "questions_left": 32
 }
 ```
@@ -372,6 +379,7 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
+  "intervals": [0:1,2:5,3:10,5:15],
   "questions_left": 32
 }
 ```
@@ -435,6 +443,7 @@ erDiagram
   "specialization": "Java Backend",
   "new_questions": 5,
   "questions_ready_to_repeat": 15,
+  "learned_questions": 20,
   "all_questions": 80,
   "questions": [
     {
