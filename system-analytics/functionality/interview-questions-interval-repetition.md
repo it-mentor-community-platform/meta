@@ -215,7 +215,11 @@ LIMIT 1;
 
 ### Шаги
 
-- Пользователь отвечает на вопрос и оценивает свой ответ
+- Пользователь отвечает на вопрос и оценивает свой ответ в формате
+	 0 - DONT_REMEMBER,
+     2 - FRAGMENTARY,
+     3 - WITH_GAPS,
+     5 - EXCELLENT
 - По полученной оценке рассчитывается новое состояние вопроса по алгоритму SM-2
 - Результат попытки сохраняется в `review_attempt`
 - Новое состояние сохраняется в `user_question_schedule`
@@ -231,7 +235,7 @@ sequenceDiagram
     User->>Frontend: Оценивает свой ответ
 
     Frontend->>IntervalRepetitionService: POST /api/interval-repetition/review-attempt
-    Note right of Frontend: questionId: 123<br/>quality: 4
+    Note right of Frontend: questionId: 123<br/>quality: 5
 
     IntervalRepetitionService->>IntervalRepetitionService: Рассчитать состояние вопроса по SM-2
 
