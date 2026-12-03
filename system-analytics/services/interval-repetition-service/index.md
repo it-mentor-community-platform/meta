@@ -348,7 +348,12 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
-  "intervals": [0:1,2:5,3:10,5:15],
+  "intervals": {
+    "0": 1,
+    "2": 5,
+    "3": 10,
+    "5": 15
+  },
   "questions_left": 32
 }
 ```
@@ -379,7 +384,12 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
-  "intervals": [0:1,2:5,3:10,5:15],
+  "intervals": {
+    "0": 1,
+    "2": 5,
+    "3": 10,
+    "5": 15
+  },
   "questions_left": 32
 }
 ```
