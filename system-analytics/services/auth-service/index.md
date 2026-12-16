@@ -80,6 +80,8 @@ erDiagram
 
 Ответ в случае успеха: `200 OK` с JWT токеном, установленном в кастомный заголовок `X-Access-Token`.
 
+Данные пользователя из init data (`username`, `first_name`, `last_name`, `photo_url`) передаются в событие [`auth.user.created`](#producer-для-топика-authusercreated) при регистрации или [`auth.user.authenticated`](#producer-для-топика-authuserauthenticated) при повторном входе.
+
 Коды ошибок:
 
 - 400 - ошибки валидации (initDataRaw отсутствует или некорректна)
@@ -184,19 +186,7 @@ GET параметры:
 
 Сообщение отправляется в топик при создании нового пользователя - при авторизации через Telegram или импорте.
 
-Payload сообщения:
-```
-{
-  "telegram_user_id": bigint,
-  "telegram_username": string, // может быть null
-  "first_name": string, // может быть null
-  "last_name": string  // может быть null
-}
-```
-
-### Producer для топика `auth.user.authenticated`
-
-Сообщение отправляется в топик при авторизации (не регистрации!) пользователя.
+`telegram_username`, `first_name`, `last_name`, `photo_url` - из Telegram init data (`user.username`, `user.first_name`, ...). При импорте и если поля нет в init data - `null`.
 
 Payload сообщения:
 ```
@@ -205,6 +195,24 @@ Payload сообщения:
   "telegram_username": string, // может быть null
   "first_name": string, // может быть null
   "last_name": string, // может быть null
+  "photo_url": string // может быть null
+}
+```
+
+### Producer для топика `auth.user.authenticated`
+
+Сообщение отправляется в топик при авторизации (не регистрации!) пользователя.
+
+`photo_url` - из Telegram init data, `null`, если фото не загружено или скрыто настройками приватности Telegram.
+
+Payload сообщения:
+```
+{
+  "telegram_user_id": bigint,
+  "telegram_username": string, // может быть null
+  "first_name": string, // может быть null
+  "last_name": string, // может быть null
+  "photo_url": string, // может быть null
   "roles": ["ROLE_1", "ROLE_2"]
 }
 ```

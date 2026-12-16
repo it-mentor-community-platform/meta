@@ -94,7 +94,8 @@ erDiagram
   "details": {
     "github_profile_url": "https://github.com/zhukovsd",
     "telegram_url": "https://t.me/zhukovsd",
-    "first_name": "Sergey"
+    "first_name": "Sergey",
+    "photo_url": "https://t.me/i/userpic/320/zhukovsd.jpg"
   },
   "achievements": [
     {
@@ -105,7 +106,9 @@ erDiagram
 }
 ```
 
-Любое поле `details` может отсутствовать: у импортированного профиля может не быть `first_name` / `last_name`, у пользователя без username в Telegram - `telegram_url`.
+Любое поле `details` может отсутствовать: у импортированного профиля может не быть `first_name` / `last_name` / `photo_url`, у пользователя без username в Telegram - `telegram_url`, у пользователя без фото (или со скрытым настройками приватности Telegram) - `photo_url`.
+
+`photo_url` - ссылка на аватар из Telegram init data. Ссылка может устареть (Telegram меняет её при смене фото) - фронтенд показывает инициалы, если картинка не загружается.
 
 `achievements` - публично доступные ачивки текущего пользователя.
 
@@ -152,7 +155,7 @@ erDiagram
 Коды ошибок:
 
 - 400 - ошибки валидации (невалидные поля или значения)
-- 403 - попытка изменить "telegram_url"
+- 403 - попытка изменить "telegram_url" или "photo_url"
 - 404 - профиль текущего пользователя не существует
 - 409 - GitHub аккаунт уже привязан к другому профилю
 - 500 - неизвестная ошибка
@@ -350,7 +353,7 @@ GET параметры:
 
 ### Consumer для топика `auth.user.created`
 
-Используется для инициализации профиля пользователя в таблице `Profiles` и заполнения начальных значений для деталей `telegram_url`, `github_profile_url`, `first_name`, `last_name`.
+Используется для инициализации профиля пользователя в таблице `Profiles` и заполнения начальных значений для деталей `telegram_url`, `github_profile_url`, `first_name`, `last_name`, `photo_url`.
 
 Payload сообщения - https://github.com/it-mentor-community-platform/meta/blob/main/system-analytics/services/auth-service/index.md#kafka
 
@@ -358,7 +361,11 @@ Payload сообщения - https://github.com/it-mentor-community-platform/met
 
 Consumer group - `profile-service-cg`.
 
-Используется для актуализации профиля пользователя в таблице `Profiles`. `telegram_url` актуализируется всегда. `first_name` / `last_name` перезаписываются, только если пользователь ранее не редактировал имя в профиле и этих значений нет в БД.
+Используется для актуализации профиля пользователя в таблице `Profiles`.
+
+- `telegram_url` актуализируется всегда.
+- `photo_url` актуализируется всегда: значение из сообщения перезаписывает сохранённое, `null` удаляет деталь (фото убрано или скрыто в Telegram).
+- `first_name` / `last_name` перезаписываются, только если пользователь ранее не редактировал имя в профиле и этих значений нет в БД.
 
 Payload сообщения - https://github.com/it-mentor-community-platform/meta/blob/main/system-analytics/services/auth-service/index.md#producer-%D0%B4%D0%BB%D1%8F-%D1%82%D0%BE%D0%BF%D0%B8%D0%BA%D0%B0-authuserauthenticated.
 
