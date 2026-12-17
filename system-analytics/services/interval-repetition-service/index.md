@@ -33,7 +33,7 @@ erDiagram
         bigint category_id FK
         string title
         string answer
-        string manual_url
+        string interview_prep_website_url
         bool enabled
     }
 
@@ -109,10 +109,10 @@ erDiagram
 {
   "specialization": "Java",
   "category": "Java Core",
-  "category_manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/",
+  "category_interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/",
   "title": "Какие типы ссылок существуют в Java?",
   "answer": "Сильная ссылка...",
-  "question_manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/#3-какие-типы-ссылок-существуют-в-java"
+  "question_interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/#3-какие-типы-ссылок-существуют-в-java"
 }
 ```
 
@@ -126,14 +126,14 @@ erDiagram
     "categoryId": 1,
     "title": "Какие типы ссылок существуют в Java?",
     "answer": "Сильная ссылка...",
-    "manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/#3-какие-типы-ссылок-существуют-в-java",
+    "interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/#3-какие-типы-ссылок-существуют-в-java",
     "enabled": true
   },
   "category": {
     "id": 1,
     "specializationId": 1,
     "name": "Java Core",
-    "manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/",
+    "interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/java-core/",
   },
   "specialization": {
     "id": 1,
@@ -354,7 +354,7 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
-  "manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/#15-внутреннее-устройство-hashmap",
+  "interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/#15-внутреннее-устройство-hashmap",
   "intervals": {
     "DONT_REMEMBER": 1,
     "FRAGMENTARY": 5,
@@ -391,7 +391,7 @@ erDiagram
   "categoryId": 2,
   "title": "Как устроен HashMap в Java?",
   "answer": "Бакеты...",
-  "manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/#15-внутреннее-устройство-hashmap",
+  "interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/#15-внутреннее-устройство-hashmap",
   "intervals": {
     "DONT_REMEMBER": 1,
     "FRAGMENTARY": 5,
@@ -459,7 +459,7 @@ erDiagram
   "id": 2,
   "name": "Collections",
   "specialization": "Java Backend",
-  "manual_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/",
+  "interview_prep_website_url": "https://zhukovsd.github.io/java-backend-interview-prep/tech-questions/fundamentals/collections/",
   "new_questions": 5,
   "questions_ready_to_repeat": 15,
   "learned_questions": 20,
