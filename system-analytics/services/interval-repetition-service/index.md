@@ -25,7 +25,7 @@ erDiagram
         bigint id PK
         bigint specialization_id FK
         string name
-        string manual_url
+        string interview_prep_website_url
     }
 
     Questions {
