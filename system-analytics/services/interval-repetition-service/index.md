@@ -25,6 +25,7 @@ erDiagram
         bigint id PK
         bigint specialization_id FK
         string name
+        string manual_url
     }
 
     Questions {
@@ -32,6 +33,7 @@ erDiagram
         bigint category_id FK
         string title
         string answer
+        string manual_url
         bool enabled
     }
 
