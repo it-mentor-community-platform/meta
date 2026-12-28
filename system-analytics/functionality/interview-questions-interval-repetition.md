@@ -346,3 +346,41 @@ sequenceDiagram
 
     Frontend-->>User: Отображает категорию и список вопросов
 ```
+
+## Удаление прогресса по категории
+
+### Шаги
+
+- Пользователь открывает категорию из списка всех доступных категорий
+- Пользователь нажимает кнопку «Сбросить прогресс»
+- Отображается диалоговое окно с предупреждением о необратимости действия
+- Пользователь подтверждает удаление прогресса
+- Удаляется весь прогресс пользователя по вопросам выбранной категории
+- Обновляются метрики категории, все вопросы получают статус новых
+- Пользователю отображается уведомление об успешном удалении прогресса
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant Frontend
+    participant IntervalRepetitionService
+    participant Database
+
+    User->>Frontend: Нажимает кнопку «Сбросить прогресс»
+    Frontend-->>User: Запрашивает подтверждение удаления прогресса
+    User->>Frontend: Подтверждает удаление прогресса
+
+    Frontend->>IntervalRepetitionService: DELETE /api/interval-repetition/categories/{categoryId}/progress
+    IntervalRepetitionService->>Database: Проверить существование категории
+    Database-->>IntervalRepetitionService: Категория найдена
+    IntervalRepetitionService->>Database: Удалить UserQuestionSchedule пользователя по всем вопросам категории
+    Database-->>IntervalRepetitionService: Прогресс удалён
+    IntervalRepetitionService-->>Frontend: 204 No Content
+
+    Frontend->>IntervalRepetitionService: GET /api/interval-repetition/categories/{categoryId}
+    IntervalRepetitionService->>Database: Получить категорию, вопросы и состояния пользователя
+    Database-->>IntervalRepetitionService: Категория, вопросы и UserQuestionSchedule
+    IntervalRepetitionService-->>Frontend: 200 OK + обновлённые данные категории и список вопросов
+
+    Frontend-->>User: Отображает обновлённые метрики категории и уведомление об успешном удалении прогресса
+```
