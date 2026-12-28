@@ -472,13 +472,15 @@ erDiagram
       "id": 1,
       "title": "Что такое HashMap?",
       "answer": "HashMap - это...",
-      "state": "new",
-      "next-review": "5"
+      "state": "NEW",
+      "next_review": "5"
     },
     {
       "id": 2,
       "title": "Сложность поиска по индексу в ArrayList",
       "answer": "O(1)",
+      "state": "LEARNING",
+      "next_review": "10"
     }
   ]
 }
